@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="uk" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Робота з масивом</title>
+</head>
+
+<body>
+    <script>
+        function condition1(value, index, array) {
+            let result = false;
+
+            let doNotAllowed = "!@#$%^&*(){}[]\\|?/_-0123456789";
+
+            if (doNotAllowed.includes(value)) {
+                result = true;
+            }
+            return result;
+        }
+
+
+        function Some() {
+            let pib = prompt("Введіть ПІБ: ", "");
+
+
+            let symbols = pib.split("");
+
+            let passed = symbols.some(condition1);
+
+            if (passed)
+                document.write(pib.fontcolor("red") + "  містить недопустимі символи."  + "<br />");
+
+            else
+                document.write(pib.fontcolor("green") + "  введено правильно."  + "<br />");
+        }
+        Some();
+    </script>
+</body>
+
+</html>
